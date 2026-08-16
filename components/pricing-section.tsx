@@ -1,65 +1,116 @@
 "use client"
 
 import { useRef, useEffect, useState } from "react"
+import {
+  Droplets,
+  Coffee,
+  Leaf,
+  Wine,
+  GlassWater,
+  Shirt,
+  KeyRound,
+  Backpack,
+  type LucideIcon,
+} from "lucide-react"
 import { ProductCard } from "./product-card"
+import { site } from "@/lib/site"
 
-const products = [
+interface Product {
+  productName: string
+  category: string
+  gradient: string
+  Icon: LucideIcon
+  description: string
+  gift: string
+  features: string[]
+  badge?: string
+}
+
+const products: Product[] = [
   {
-    productName: "Camisetas Personalizadas",
-    category: "Vestuário",
-    image: "/images/property-beach-villa.jpg",
+    productName: "Squeezes personalizados",
+    category: "Drinkware",
+    gradient: "from-zinc-900 via-blue-950 to-zinc-900",
+    Icon: Droplets,
     description:
-      "Camisetas em malha de alta qualidade com sua marca em silk, DTF ou bordado. Ideais para equipes, eventos e ações promocionais.",
-    gift: "Sacola ecológica personalizada no pedido acima de 100 peças",
-    features: ["Malha 100% algodão ou dry-fit", "Impressão silk, DTF ou bordado", "Diversas cores e tamanhos"],
+      "Squeezes em Inox (750 ml / 900 ml), Alumínio (600 ml / 800 ml) e Plástico (650–700 ml) com sua marca gravada — perfeitos para eventos, campanhas e kits corporativos.",
+    gift: "Gravação do logo inclusa no pedido",
+    features: ["Inox, Alumínio ou Plástico", "Capacidade 600 ml a 900 ml", "Para eventos e campanhas"],
     badge: "Mais pedido",
   },
   {
-    productName: "Copos e Canecas",
+    productName: "Canecas térmicas",
     category: "Drinkware",
-    image: "/images/property-mountain-cabin.jpg",
+    gradient: "from-zinc-900 via-amber-950 to-zinc-900",
+    Icon: Coffee,
     description:
-      "Copos long drink, squeezes, garrafas térmicas e canecas gravadas com a identidade da sua empresa para presentear com estilo.",
-    gift: "Squeeze extra a cada 50 unidades fechadas",
-    features: ["Copo long drink, squeeze e caneca", "Gravação a laser ou impressão UV", "Inox, bambu e acrílico"],
+      "Canecas térmicas em inox parede dupla, com abridor, com display ou com canudo — do modelo 180 ml ao 1,2 L, com personalização de alto impacto.",
+    gift: "Caixinha kraft personalizada a partir de 50 un",
+    features: ["Capacidade 180 ml a 1,2 L", "Modelos com abridor, display e canudo", "Inox parede dupla ou alça acrílica"],
     badge: "Novidade",
   },
   {
-    productName: "Chaveiros Personalizados",
-    category: "Acessórios",
-    image: "/images/property-city-loft.jpg",
+    productName: "Cuias de chimarrão",
+    category: "Regional",
+    gradient: "from-zinc-900 via-emerald-950 to-zinc-900",
+    Icon: Leaf,
     description:
-      "Chaveiros em metal, acrílico ou couro sintético gravados com seu logo. Um brinde econômico e de alta lembrança de marca.",
-    gift: "Cordão de crachá personalizado no combo",
-    features: ["Metal, acrílico ou couro", "Gravação a laser de alta durabilidade", "Baixo custo por unidade"],
+      "Cuias de madeira com pintura personalizada, medalhão ou pedestal — e bombas inox simples ou com rosca. O brinde mais autêntico do sul do Brasil.",
+    gift: "Bomba inox inclusa no kit cuia personalizado",
+    features: ["Cuia de madeira com pintura", "Cuia pé de massa com medalhão", "Cuia com pedestal"],
+    badge: "Destaque RS",
   },
   {
-    productName: "Kit Escritório",
-    category: "Papelaria",
-    image: "/images/property-tuscan-estate.jpg",
+    productName: "Kit vinho",
+    category: "Kits",
+    gradient: "from-zinc-900 via-purple-950 to-zinc-900",
+    Icon: Wine,
     description:
-      "Canetas, cadernos, blocos e mousepads personalizados. O kit perfeito para brindar clientes e colaboradores no dia a dia.",
-    gift: "Caneta metálica premium em cada kit",
-    features: ["Caderno capa dura", "Caneta metálica gravada", "Bloco de notas adesivas"],
-    badge: "Edição corporativa",
+      "Kits vinho completos em caixa madeira (2 peças) ou garrafa 4 peças — elegância e sofisticação para presentes corporativos e eventos especiais.",
+    gift: "Gravação do logo na garrafa e caixa",
+    features: ["Kit garrafa 4 peças", "Caixa madeira 2 peças", "Caixa xadrês 4 peças"],
+    badge: "Edição especial",
   },
   {
-    productName: "Linha Sustentável",
-    category: "Eco Friendly",
-    image: "/images/property-tropical-bungalow.jpg",
+    productName: "Copos térmicos",
+    category: "Drinkware",
+    gradient: "from-zinc-900 via-teal-950 to-zinc-900",
+    Icon: GlassWater,
     description:
-      "Brindes ecológicos feitos com materiais renováveis para marcas que valorizam a sustentabilidade e o consumo consciente.",
-    gift: "Copo de fibra de bambu reutilizável",
-    features: ["Materiais renováveis e reciclados", "Ecobag de algodão cru", "Kit talheres ecológicos"],
+      "Copos térmicos inox tradicional 473 ml e com abridor 500 ml — ideais para campanhas, endomarketing e brindes de alto valor percebido.",
+    gift: "Arte digital inclusa no pedido",
+    features: ["Inox tradicional 473 ml", "Modelo com abridor 500 ml", "Alta durabilidade da personalização"],
   },
   {
-    productName: "Brindes Tech",
-    category: "Tecnologia",
-    image: "/images/property-lakefront-modern.jpg",
+    productName: "Vestuário corporativo",
+    category: "Vestuário",
+    gradient: "from-zinc-900 via-zinc-800 to-zinc-900",
+    Icon: Shirt,
     description:
-      "Power banks, pen drives, carregadores wireless e suportes personalizados. Alto valor percebido para campanhas modernas.",
-    gift: "Suporte para celular gravado no combo",
-    features: ["Power bank 10.000mAh", "Pen drive 32GB", "Carregador wireless personalizado"],
+      "Camisetas, polos, camisas sociais, jaquetas, moletons, bermudas e uniformes industriais — do endomarketing ao evento, com sua marca em destaque.",
+    gift: "Arte vetorial e proof digital incluso",
+    features: ["Camisetas, polo e camisas sociais", "Jaquetas, moletons e bermudas", "Uniformes industriais e jalecos"],
+    badge: "Alta demanda",
+  },
+  {
+    productName: "Chaveiros e canetas",
+    category: "Brindes",
+    gradient: "from-stone-900 via-zinc-800 to-stone-900",
+    Icon: KeyRound,
+    description:
+      "Chaveiros em couro e metal (com trena 1 m) e canetas personalizadas em diversos modelos — brindes práticos com alto impacto de marca no dia a dia.",
+    gift: "Embalagem individual inclusa nos kits",
+    features: ["Chaveiros couro, metal e com trena", "Canetas em múltiplos modelos", "Ideal para kits e eventos"],
+  },
+  {
+    productName: "Chapéus, bonés e mochilas",
+    category: "Vestuário",
+    gradient: "from-zinc-900 via-stone-800 to-zinc-900",
+    Icon: Backpack,
+    description:
+      "Bonés, chapéus, mochilas, bolsas térmicas e guarda-chuvas personalizados — visibilidade de marca onde quer que o cliente esteja.",
+    gift: "Etiqueta personalizada e embalagem inclusa",
+    features: ["Bonés e chapéus bordados", "Mochilas e bolsas térmicas", "Guarda-chuvas e guarda-sol"],
   },
 ]
 
@@ -106,10 +157,10 @@ export function PricingSection() {
   return (
     <section id="pricing" className="py-32 overflow-hidden">
       <div className="max-w-7xl mx-auto px-6 text-center mb-20">
-        <h2 className="text-4xl md:text-5xl font-normal mb-6 text-balance font-serif">Nosso catálogo de brindes</h2>
+        <h2 className="text-4xl md:text-5xl font-normal mb-6 text-balance font-serif">O que oferecemos</h2>
         <p className="text-muted-foreground max-w-2xl mx-auto leading-relaxed">
-          Camisetas, copos, chaveiros, kits corporativos e muito mais — tudo personalizado com a sua marca. Escolha uma
-          linha e fale com a gente pelo WhatsApp para um orçamento sem compromisso.
+          Do brinde corporativo à lembrança especial, cada produto é personalizado para valorizar a sua marca. Escolha
+          uma linha e fale com a gente pelo WhatsApp.
         </p>
       </div>
 
@@ -117,7 +168,12 @@ export function PricingSection() {
         <div ref={scrollRef} className="flex gap-6" style={{ width: "fit-content" }}>
           {duplicatedProducts.map((product, index) => (
             <div key={index} className="flex-shrink-0 w-[85vw] sm:w-[60vw] lg:w-[400px]">
-              <ProductCard {...product} />
+              <ProductCard
+                {...product}
+                gradient={product.gradient}
+                Icon={product.Icon}
+                whatsappNumber={site.whatsappNumber}
+              />
             </div>
           ))}
         </div>

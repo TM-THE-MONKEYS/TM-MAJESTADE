@@ -1,12 +1,19 @@
 "use client"
 
 import type React from "react"
-import { useState } from "react"
+import { useState, useEffect } from "react"
 import { Menu, X, ArrowUpRight, ArrowRight } from "lucide-react"
+import { site } from "@/lib/site"
 
 export function Header() {
   const [isOpen, setIsOpen] = useState(false)
-  const isScrolled = true
+  const [isScrolled, setIsScrolled] = useState(false)
+
+  useEffect(() => {
+    const handleScroll = () => setIsScrolled(window.scrollY > 10)
+    window.addEventListener("scroll", handleScroll, { passive: true })
+    return () => window.removeEventListener("scroll", handleScroll)
+  }, [])
 
   const handleSmoothScroll = (e: React.MouseEvent<HTMLAnchorElement>, targetId: string) => {
     e.preventDefault()
@@ -44,28 +51,28 @@ export function Header() {
       >
         <div className="flex items-center justify-between">
           <a href="#" onClick={handleLogoClick} className="flex items-center gap-2 cursor-pointer">
-            <svg
-              className={`w-6 h-6 transition-colors duration-300 ${isScrolled ? "text-black" : "text-foreground"}`}
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            >
-              <rect x="3" y="8" width="18" height="4" rx="1" />
-              <path d="M12 8v13" />
-              <path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7" />
-              <path d="M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8S13 3 16.5 3a2.5 2.5 0 0 1 0 5" />
-            </svg>
+            <img
+              src="/images/logo.png"
+              alt="Majestade Personalizados"
+              className="w-9 h-9 rounded-full object-cover"
+            />
             <span
               className={`text-lg font-medium tracking-tight transition-colors duration-300 ${isScrolled ? "text-black" : "text-foreground"}`}
             >
-              Brindar
+              Majestade
             </span>
           </a>
 
           <nav className="hidden md:flex items-center gap-8">
+            <a
+              href="#inicio"
+              onClick={(e) => handleSmoothScroll(e, "inicio")}
+              className={`text-sm transition-colors cursor-pointer ${
+                isScrolled ? "text-zinc-600 hover:text-black" : "text-muted-foreground hover:text-foreground"
+              }`}
+            >
+              Início
+            </a>
             <a
               href="#how-it-works"
               onClick={(e) => handleSmoothScroll(e, "how-it-works")}
@@ -73,7 +80,25 @@ export function Header() {
                 isScrolled ? "text-zinc-600 hover:text-black" : "text-muted-foreground hover:text-foreground"
               }`}
             >
-              Sobre
+              Quem Somos
+            </a>
+            <a
+              href="#visao"
+              onClick={(e) => handleSmoothScroll(e, "visao")}
+              className={`text-sm transition-colors cursor-pointer ${
+                isScrolled ? "text-zinc-600 hover:text-black" : "text-muted-foreground hover:text-foreground"
+              }`}
+            >
+              Visão
+            </a>
+            <a
+              href="#pricing"
+              onClick={(e) => handleSmoothScroll(e, "pricing")}
+              className={`text-sm transition-colors cursor-pointer ${
+                isScrolled ? "text-zinc-600 hover:text-black" : "text-muted-foreground hover:text-foreground"
+              }`}
+            >
+              Produtos
             </a>
             <a
               href="#features"
@@ -85,37 +110,19 @@ export function Header() {
               Diferenciais
             </a>
             <a
-              href="#pricing"
-              onClick={(e) => handleSmoothScroll(e, "pricing")}
+              href="#contact"
+              onClick={(e) => handleSmoothScroll(e, "contact")}
               className={`text-sm transition-colors cursor-pointer ${
                 isScrolled ? "text-zinc-600 hover:text-black" : "text-muted-foreground hover:text-foreground"
               }`}
             >
-              Catálogo
-            </a>
-            <a
-              href="#testimonials"
-              onClick={(e) => handleSmoothScroll(e, "testimonials")}
-              className={`text-sm transition-colors cursor-pointer ${
-                isScrolled ? "text-zinc-600 hover:text-black" : "text-muted-foreground hover:text-foreground"
-              }`}
-            >
-              Depoimentos
-            </a>
-            <a
-              href="#faq"
-              onClick={(e) => handleSmoothScroll(e, "faq")}
-              className={`text-sm transition-colors cursor-pointer ${
-                isScrolled ? "text-zinc-600 hover:text-black" : "text-muted-foreground hover:text-foreground"
-              }`}
-            >
-              FAQ
+              Contato
             </a>
           </nav>
 
           <div className="hidden md:flex items-center gap-1">
             <a
-              href="https://wa.me/5511999999999?text=Ol%C3%A1!%20Gostaria%20de%20um%20or%C3%A7amento%20de%20brindes%20personalizados."
+              href={site.whatsappHref}
               target="_blank"
               rel="noopener noreferrer"
               className={`relative flex items-center gap-0 border rounded-full pl-5 pr-1 py-1 transition-all duration-300 group overflow-hidden ${
@@ -132,7 +139,7 @@ export function Header() {
                   isScrolled ? "text-black group-hover:text-white" : "text-foreground group-hover:text-background"
                 }`}
               >
-                Peça um orçamento
+                WhatsApp
               </span>
               <span className="w-8 h-8 rounded-full flex items-center justify-center relative z-10">
                 <ArrowRight
@@ -164,13 +171,40 @@ export function Header() {
             }`}
           >
             <a
+              href="#inicio"
+              onClick={(e) => handleSmoothScroll(e, "inicio")}
+              className={`transition-colors cursor-pointer ${
+                isScrolled ? "text-zinc-600 hover:text-black" : "text-muted-foreground hover:text-foreground"
+              }`}
+            >
+              Início
+            </a>
+            <a
               href="#how-it-works"
               onClick={(e) => handleSmoothScroll(e, "how-it-works")}
               className={`transition-colors cursor-pointer ${
                 isScrolled ? "text-zinc-600 hover:text-black" : "text-muted-foreground hover:text-foreground"
               }`}
             >
-              Sobre
+              Quem Somos
+            </a>
+            <a
+              href="#visao"
+              onClick={(e) => handleSmoothScroll(e, "visao")}
+              className={`transition-colors cursor-pointer ${
+                isScrolled ? "text-zinc-600 hover:text-black" : "text-muted-foreground hover:text-foreground"
+              }`}
+            >
+              Visão
+            </a>
+            <a
+              href="#pricing"
+              onClick={(e) => handleSmoothScroll(e, "pricing")}
+              className={`transition-colors cursor-pointer ${
+                isScrolled ? "text-zinc-600 hover:text-black" : "text-muted-foreground hover:text-foreground"
+              }`}
+            >
+              Produtos
             </a>
             <a
               href="#features"
@@ -182,37 +216,19 @@ export function Header() {
               Diferenciais
             </a>
             <a
-              href="#pricing"
-              onClick={(e) => handleSmoothScroll(e, "pricing")}
+              href="#contact"
+              onClick={(e) => handleSmoothScroll(e, "contact")}
               className={`transition-colors cursor-pointer ${
                 isScrolled ? "text-zinc-600 hover:text-black" : "text-muted-foreground hover:text-foreground"
               }`}
             >
-              Catálogo
-            </a>
-            <a
-              href="#testimonials"
-              onClick={(e) => handleSmoothScroll(e, "testimonials")}
-              className={`transition-colors cursor-pointer ${
-                isScrolled ? "text-zinc-600 hover:text-black" : "text-muted-foreground hover:text-foreground"
-              }`}
-            >
-              Depoimentos
-            </a>
-            <a
-              href="#faq"
-              onClick={(e) => handleSmoothScroll(e, "faq")}
-              className={`transition-colors cursor-pointer ${
-                isScrolled ? "text-zinc-600 hover:text-black" : "text-muted-foreground hover:text-foreground"
-              }`}
-            >
-              FAQ
+              Contato
             </a>
             <div
               className={`flex flex-col gap-3 mt-4 pt-4 border-t ${isScrolled ? "border-zinc-200" : "border-border"}`}
             >
               <a
-                href="https://wa.me/5511999999999?text=Ol%C3%A1!%20Gostaria%20de%20um%20or%C3%A7amento%20de%20brindes%20personalizados."
+                href={site.whatsappHref}
                 target="_blank"
                 rel="noopener noreferrer"
                 className={`relative flex items-center gap-0 border rounded-full pl-5 pr-1 py-1 w-fit transition-all duration-300 group overflow-hidden ${
@@ -229,7 +245,7 @@ export function Header() {
                     isScrolled ? "text-black group-hover:text-white" : "text-foreground group-hover:text-background"
                   }`}
                 >
-                  Peça um orçamento
+                  WhatsApp
                 </span>
                 <span className="w-8 h-8 rounded-full flex items-center justify-center relative z-10">
                   <ArrowRight

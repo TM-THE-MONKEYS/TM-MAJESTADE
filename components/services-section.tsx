@@ -2,59 +2,25 @@
 
 import { Palette, Truck, Shield } from "lucide-react"
 import { useState, useEffect, useRef } from "react"
+import { AnimatedIcon } from "./animated-icon"
 
 const services = [
   {
     icon: Palette,
-    title: "Personalização completa",
-    description: "Silk, DTF, bordado, gravação a laser e impressão UV com a arte da sua marca em qualquer produto.",
+    title: "Personalização exclusiva",
+    description: "Cada peça é pensada para a identidade do cliente — da arte ao detalhe final da aplicação.",
   },
   {
     icon: Truck,
-    title: "Produção e entrega ágil",
-    description: "Prazos rápidos e entrega para todo o Brasil, com acompanhamento de cada etapa do seu pedido.",
+    title: "Agilidade na produção",
+    description: "Processo organizado para avançar com clareza, do briefing à produção, sem perda de tempo.",
   },
   {
     icon: Shield,
-    title: "Qualidade garantida",
-    description: "Amostra aprovada antes da produção e garantia de acabamento em todas as peças personalizadas.",
+    title: "Qualidade e pontualidade",
+    description: "Compromisso com prazos e acabamento cuidadoso para que o brinde represente bem a sua marca.",
   },
 ]
-
-function AnimatedIcon({ Icon, delay = 0 }: { Icon: any; delay?: number }) {
-  const [isVisible, setIsVisible] = useState(false)
-  const iconRef = useRef<HTMLDivElement>(null)
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setIsVisible(true)
-        }
-      },
-      { threshold: 0.3 },
-    )
-
-    if (iconRef.current) {
-      observer.observe(iconRef.current)
-    }
-
-    return () => observer.disconnect()
-  }, [])
-
-  return (
-    <div ref={iconRef} className="relative">
-      <Icon
-        className={`text-foreground h-16 w-16 ${isVisible ? "animate-draw-icon" : ""}`}
-        strokeWidth={1}
-        style={{
-          strokeDasharray: isVisible ? undefined : 1000,
-          strokeDashoffset: isVisible ? undefined : 1000,
-        }}
-      />
-    </div>
-  )
-}
 
 export function ServicesSection() {
   const [isVisible, setIsVisible] = useState(false)
@@ -85,26 +51,6 @@ export function ServicesSection() {
         </span>
       </div>
 
-      <style jsx>{`
-        @keyframes drawPath {
-          from {
-            stroke-dasharray: 1000;
-            stroke-dashoffset: 1000;
-          }
-          to {
-            stroke-dasharray: 1000;
-            stroke-dashoffset: 0;
-          }
-        }
-        :global(.animate-draw-icon) :global(path),
-        :global(.animate-draw-icon) :global(line),
-        :global(.animate-draw-icon) :global(polyline),
-        :global(.animate-draw-icon) :global(circle),
-        :global(.animate-draw-icon) :global(rect) {
-          animation: drawPath 2s ease-out forwards;
-        }
-      `}</style>
-
       <div className="max-w-7xl mx-auto relative z-10">
         <div ref={sectionRef} className="relative px-6 lg:px-8 py-16 lg:py-10 mb-32 overflow-hidden rounded-3xl">
           {/* Background image that spans full width */}
@@ -123,18 +69,19 @@ export function ServicesSection() {
           {/* Text content on top */}
           <div className="relative z-10 grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
             <div className="order-1 lg:order-2">
-              <p className="text-sm uppercase tracking-[0.2em] text-white/80 font-medium mb-4">Nossa missão</p>
+              <p className="text-sm uppercase tracking-[0.2em] text-white/80 font-medium mb-4">Quem somos</p>
               <h2 className="font-sans md:text-4xl lg:text-5xl font-medium text-white text-balance mb-8 text-5xl">
-                Transformar sua marca em lembrança
+                Transformar ideias em brindes que geram impacto
               </h2>
               <div className="space-y-6 text-white/90 leading-relaxed">
                 <p>
-                  Na Brindar, acreditamos que um bom brinde vale mais do que mil anúncios. Produzimos camisetas, copos,
-                  chaveiros e kits personalizados que colocam a sua marca na mão do cliente todos os dias.
+                  A Majestade Personalizados nasceu para transformar ideias em brindes personalizados que geram impacto,
+                  fortalecem marcas e criam conexões. Trabalhamos com dedicação, qualidade e atenção aos detalhes para
+                  entregar produtos que representam a identidade de cada cliente.
                 </p>
                 <p>
-                  Cuidamos de cada detalhe, da arte à entrega, para que a sua empresa seja lembrada com qualidade,
-                  agilidade e um atendimento realmente próximo.
+                  Nossa missão é oferecer soluções personalizadas com excelência, atendimento próximo e compromisso com
+                  resultados — do primeiro contato à entrega.
                 </p>
               </div>
               <div className="mt-10"></div>
@@ -143,9 +90,9 @@ export function ServicesSection() {
         </div>
 
         <div className="text-center mb-20">
-          <h2 className="text-4xl md:text-5xl font-normal mb-6 text-balance font-serif">Tudo que a sua marca precisa</h2>
+          <h2 className="text-4xl md:text-5xl font-normal mb-6 text-balance font-serif">O que nos move</h2>
           <p className="text-muted-foreground max-w-2xl mx-auto leading-relaxed">
-            Do desenvolvimento da arte à entrega final, cuidamos de todo o processo dos seus brindes personalizados.
+            Qualidade, proximidade e excelência em cada personalização — do primeiro contato à entrega.
           </p>
         </div>
 

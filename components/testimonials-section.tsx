@@ -5,42 +5,43 @@ import Image from "next/image"
 
 const testimonials = [
   {
-    name: "Mariana Duarte",
-    role: "RH · Tech Solutions",
-    content: "As camisetas do nosso onboarding ficaram impecáveis. O time da Brindar cuidou de tudo!",
+    name: "Camila Ferreira",
+    role: "Marketing · Placeholder",
+    content:
+      "Os kits corporativos ficaram impecáveis e o atendimento pelo WhatsApp foi ágil do início ao fim.",
     avatar: "/placeholder.svg?height=48&width=48",
   },
   {
-    name: "Thiago Martins",
-    role: "Marketing · Café Aurora",
-    content: "Pedimos copos personalizados e a qualidade da gravação surpreendeu. Recompra garantida.",
+    name: "Rafael Moura",
+    role: "RH · Placeholder",
+    content: "Pedimos canecas e copos para um evento interno. A personalização ficou fiel à nossa identidade.",
     avatar: "/placeholder.svg?height=48&width=48",
   },
   {
-    name: "Sofia Bernardes",
-    role: "Eventos · Bernardes Festas",
-    content: "Aprovar a arte antes de produzir fez toda a diferença. Entregaram no prazo combinado!",
+    name: "Juliana Alves",
+    role: "Eventos · Placeholder",
+    content: "Precisávamos de lembranças com pouco tempo. A equipe entendeu o briefing e entregou com qualidade.",
     avatar: "/placeholder.svg?height=48&width=48",
   },
 ]
 
 const testimonials2 = [
   {
-    name: "Lucas Prado",
-    role: "Sócio · Prado Advocacia",
-    content: "Os kits corporativos encantaram nossos clientes. Atendimento pelo WhatsApp foi rápido e atencioso.",
+    name: "Pedro Henrique Costa",
+    role: "Comercial · Placeholder",
+    content: "O custo-benefício surpreendeu. Um presente institucional sofisticado, alinhado à nossa marca.",
     avatar: "/placeholder.svg?height=48&width=48",
   },
   {
-    name: "Emanuela Laurindo",
-    role: "CEO · Studio EL",
-    content: "Precisava de brindes personalizados em cima da hora e a Brindar entregou sem enrolação. Incrível!",
+    name: "Ana Beatriz Lima",
+    role: "Compras · Placeholder",
+    content: "Atendimento próximo e pontualidade na entrega. Exatamente o que a nossa empresa precisava.",
     avatar: "/placeholder.svg?height=48&width=48",
   },
   {
-    name: "Antônio Rosa",
-    role: "Compras · Construrosa",
-    content: "Sem pedido mínimo absurdo e com preço justo. Exatamente o que a nossa empresa precisava.",
+    name: "Lucas Andrade",
+    role: "Diretor · Placeholder",
+    content: "A Majestade cuidou de cada detalhe. Nossos clientes perceberam o cuidado em cada peça.",
     avatar: "/placeholder.svg?height=48&width=48",
   },
 ]

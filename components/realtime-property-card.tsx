@@ -21,10 +21,10 @@ const defaultHourlyData = [
 ]
 
 const defaultTopProperties = [
-  { page: "Camisetas Personalizadas", visitors: 245 },
-  { page: "Copos e Canecas", visitors: 189 },
-  { page: "Chaveiros", visitors: 156 },
-  { page: "Kit Escritório", visitors: 98 },
+  { page: "Canecas personalizadas", visitors: 245 },
+  { page: "Kits corporativos", visitors: 189 },
+  { page: "Camisetas e uniformes", visitors: 156 },
+  { page: "Squeezes e garrafinhas", visitors: 98 },
 ]
 
 export function RealtimePropertyCard() {

@@ -5,12 +5,12 @@ import { motion } from "framer-motion"
 import { RealtimePropertyCard } from "./realtime-property-card"
 
 const features = [
-  "Orçamento em minutos",
-  "Aprovação de arte antes de produzir",
-  "Atendimento pelo WhatsApp",
-  "Entrega para todo o Brasil",
-  "Sem pedido mínimo abusivo",
-  "Qualidade garantida",
+  "Atendimento personalizado",
+  "Produtos de alta qualidade",
+  "Personalização exclusiva",
+  "Agilidade na produção",
+  "Compromisso com prazos",
+  "Entregamos em todo o Brasil",
 ]
 
 export function FeaturesSection() {
@@ -36,11 +36,11 @@ export function FeaturesSection() {
               viewport={{ once: true }}
             >
               <h2 className="text-4xl md:text-5xl font-normal mb-6 text-balance font-serif">
-                Sua campanha de brindes sem complicação
+                Por que escolher a Majestade Personalizados?
               </h2>
               <p className="text-muted-foreground leading-relaxed text-lg">
-                Acompanhe a produção, aprove a arte e receba seus produtos personalizados com agilidade. Do pedido à
-                entrega, tudo em um só lugar e com atendimento humano.
+                Um atendimento próximo e um padrão de qualidade que transformam o brinde em uma extensão da sua marca —
+                do briefing à entrega, com clareza em cada etapa.
               </p>
             </motion.div>
 

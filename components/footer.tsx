@@ -1,31 +1,33 @@
 import Link from "next/link"
-import { Twitter, Linkedin, Instagram, Facebook } from "lucide-react"
+import { Instagram, Mail, Phone, MapPin, Truck } from "lucide-react"
 import Image from "next/image"
+import { site } from "@/lib/site"
 
 const footerLinks = {
   product: [
-    { label: "Camisetas", href: "#pricing" },
-    { label: "Copos e canecas", href: "#pricing" },
-    { label: "Chaveiros", href: "#pricing" },
-    { label: "Kits corporativos", href: "#pricing" },
+    { label: "Brindes corporativos", href: "#pricing" },
+    { label: "Canecas e copos", href: "#pricing" },
+    { label: "Kits promocionais", href: "#pricing" },
+    { label: "Lembranças", href: "#pricing" },
   ],
   company: [
-    { label: "Sobre nós", href: "#how-it-works" },
+    { label: "Quem Somos", href: "#how-it-works" },
+    { label: "Visão", href: "#visao" },
     { label: "Diferenciais", href: "#features" },
-    { label: "Depoimentos", href: "#testimonials" },
-    { label: "Catálogo", href: "#pricing" },
+    { label: "Produtos", href: "#pricing" },
   ],
-  legal: [
-    { label: "Termos de uso", href: "#" },
-    { label: "Privacidade", href: "#" },
-    { label: "Cookies", href: "#" },
-    { label: "Trocas", href: "#" },
+  contact: [
+    { label: `WhatsApp ${site.whatsappDisplay}`, href: site.whatsappHref },
+    { label: site.instagramHandle, href: site.instagramHref },
+    { label: site.email, href: `mailto:${site.email}` },
+    { label: site.hours, href: site.whatsappHref },
+    { label: site.address, href: `https://maps.google.com/?q=${encodeURIComponent(site.address)}` },
   ],
   support: [
-    { label: "Fale conosco", href: "#" },
-    { label: "WhatsApp", href: "https://wa.me/5511999999999" },
+    { label: "Fale conosco", href: site.whatsappHref },
+    { label: "WhatsApp", href: site.whatsappHref },
     { label: "FAQ", href: "#faq" },
-    { label: "Orçamento", href: "https://wa.me/5511999999999" },
+    { label: "Orçamento", href: site.whatsappHref },
   ],
 }
 
@@ -38,7 +40,7 @@ export function Footer() {
 
       <div className="absolute -top-[15vw] left-0 right-0 flex items-end justify-center overflow-visible pointer-events-none z-10">
         <h2 className="font-bold text-center text-[28vw] sm:text-[25vw] md:text-[22vw] lg:text-[20vw] leading-[0.85] tracking-tighter text-white whitespace-nowrap">
-          BRINDAR
+          MAJESTADE
         </h2>
       </div>
 
@@ -47,47 +49,44 @@ export function Footer() {
           <div className="grid grid-cols-2 md:grid-cols-5 gap-8 mb-12">
             <div className="col-span-2 md:col-span-1">
               <Link href="/" className="flex items-center gap-2 mb-4">
-                <svg
-                  className="w-5 h-5 text-foreground"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                >
-                  <rect x="3" y="8" width="18" height="4" rx="1" />
-                  <path d="M12 8v13" />
-                  <path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7" />
-                  <path d="M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8S13 3 16.5 3a2.5 2.5 0 0 1 0 5" />
-                </svg>
-                <span className="text-base font-medium text-foreground">Brindar</span>
+                <img
+                  src="/images/logo.png"
+                  alt="Majestade Personalizados"
+                  className="w-10 h-10 rounded-full object-cover"
+                />
+                <span className="text-base font-medium text-foreground">{site.name}</span>
               </Link>
-              <p className="text-sm text-muted-foreground mb-6">Brindes personalizados para a sua marca.</p>
+              <p className="text-sm text-muted-foreground mb-2">Brindes personalizados para a sua marca.</p>
+              <p className="text-xs text-muted-foreground mb-1 flex items-center gap-1">
+                <MapPin className="w-3 h-3 flex-shrink-0" />
+                {site.address}
+              </p>
+              <p className="text-xs text-muted-foreground mb-6 flex items-center gap-1">
+                <Truck className="w-3 h-3 flex-shrink-0" />
+                {site.deliveryNote}
+              </p>
               <div className="flex gap-4">
                 <Link
-                  href="#"
-                  className="w-9 h-9 border border-border rounded-full flex items-center justify-center text-muted-foreground hover:text-foreground hover:border-foreground/30 transition-colors"
-                >
-                  <Twitter className="w-4 h-4" />
-                </Link>
-                <Link
-                  href="#"
-                  className="w-9 h-9 border border-border rounded-full flex items-center justify-center text-muted-foreground hover:text-foreground hover:border-foreground/30 transition-colors"
-                >
-                  <Linkedin className="w-4 h-4" />
-                </Link>
-                <Link
-                  href="#"
+                  href={site.instagramHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="w-9 h-9 border border-border rounded-full flex items-center justify-center text-muted-foreground hover:text-foreground hover:border-foreground/30 transition-colors"
                 >
                   <Instagram className="w-4 h-4" />
                 </Link>
                 <Link
-                  href="#"
+                  href={site.whatsappHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="w-9 h-9 border border-border rounded-full flex items-center justify-center text-muted-foreground hover:text-foreground hover:border-foreground/30 transition-colors"
                 >
-                  <Facebook className="w-4 h-4" />
+                  <Phone className="w-4 h-4" />
+                </Link>
+                <Link
+                  href={`mailto:${site.email}`}
+                  className="w-9 h-9 border border-border rounded-full flex items-center justify-center text-muted-foreground hover:text-foreground hover:border-foreground/30 transition-colors"
+                >
+                  <Mail className="w-4 h-4" />
                 </Link>
               </div>
             </div>
@@ -125,9 +124,9 @@ export function Footer() {
             </div>
 
             <div>
-              <h4 className="text-sm font-medium text-foreground mb-4 uppercase tracking-wider">Legal</h4>
+              <h4 className="text-sm font-medium text-foreground mb-4 uppercase tracking-wider">Contato</h4>
               <ul className="space-y-3">
-                {footerLinks.legal.map((link, i) => (
+                {footerLinks.contact.map((link, i) => (
                   <li key={i}>
                     <Link
                       href={link.href}
@@ -158,8 +157,8 @@ export function Footer() {
           </div>
 
           <div className="pt-8 border-t border-border flex flex-col md:flex-row justify-between items-center gap-4">
-            <p className="text-xs text-muted-foreground">© 2026 Brindar. Todos os direitos reservados.</p>
-            <p className="text-xs text-muted-foreground">Brindar · Brindes personalizados para empresas</p>
+            <p className="text-xs text-muted-foreground">© 2026 {site.name}. Todos os direitos reservados.</p>
+            <p className="text-xs text-muted-foreground">{site.name} · Brindes personalizados para empresas e eventos</p>
           </div>
         </div>
       </footer>

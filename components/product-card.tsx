@@ -1,13 +1,15 @@
 "use client"
 
-import Image from "next/image"
 import { Gift, Package, Sparkles, Check } from "lucide-react"
+import type { LucideIcon } from "lucide-react"
 import { cn } from "@/lib/utils"
 
 export interface ProductCardProps {
   productName: string
   category: string
-  image: string
+  image?: string
+  gradient?: string
+  Icon?: LucideIcon
   description: string
   gift: string
   features?: string[]
@@ -20,11 +22,13 @@ export function ProductCard({
   productName,
   category,
   image,
+  gradient = "from-zinc-900 to-stone-900",
+  Icon,
   description,
   gift,
   features = [],
   badge,
-  whatsappNumber = "5511999999999",
+  whatsappNumber = "5551995451992",
   className,
 }: ProductCardProps) {
   const whatsappHref = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
@@ -33,28 +37,47 @@ export function ProductCard({
 
   return (
     <div
-      className={cn("w-full h-full flex flex-col overflow-hidden rounded-3xl bg-white shadow-card", className)}
+      className={cn("w-full h-full flex flex-col overflow-hidden rounded-3xl bg-white", className)}
       style={{
         boxShadow:
           "rgba(14, 63, 126, 0.04) 0px 0px 0px 1px, rgba(42, 51, 69, 0.04) 0px 1px 1px -0.5px, rgba(42, 51, 70, 0.04) 0px 3px 3px -1.5px, rgba(42, 51, 70, 0.04) 0px 6px 6px -3px, rgba(14, 63, 126, 0.04) 0px 12px 12px -6px, rgba(14, 63, 126, 0.04) 0px 24px 24px -12px",
       }}
     >
-      {/* Image */}
-      <div className="relative aspect-[16/9] w-full overflow-hidden">
-        <Image src={image || "/placeholder.svg"} alt={productName} fill className="object-cover" />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent" />
+      {/* Visual header */}
+      <div className={`relative aspect-[16/9] w-full overflow-hidden bg-gradient-to-br ${gradient}`}>
+        {image ? (
+          <img src={image} alt={productName} className="w-full h-full object-cover absolute inset-0" />
+        ) : (
+          <>
+            {/* Decorative background rings */}
+            <div className="absolute inset-0 flex items-center justify-center opacity-10">
+              <div className="w-48 h-48 rounded-full border border-amber-400" />
+              <div className="w-64 h-64 rounded-full border border-amber-400 absolute" />
+              <div className="w-80 h-80 rounded-full border border-amber-400 absolute" />
+            </div>
+            {/* Product icon */}
+            {Icon && (
+              <div className="absolute inset-0 flex items-center justify-center pb-8">
+                <Icon className="w-14 h-14 opacity-80" style={{ color: "#FFB800" }} strokeWidth={1.25} />
+              </div>
+            )}
+          </>
+        )}
+
+        {/* Dark overlay for text legibility */}
+        <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent" />
 
         {badge && (
-          <div className="absolute left-3 top-3 flex items-center gap-1 rounded-lg bg-white/20 px-3 py-1 text-sm font-semibold text-white backdrop-blur-sm">
-            <Sparkles className="h-3.5 w-3.5" />
+          <div className="absolute left-3 top-3 flex items-center gap-1 rounded-lg px-3 py-1 text-xs font-semibold text-black backdrop-blur-sm" style={{ backgroundColor: "#FFB800" }}>
+            <Sparkles className="h-3 w-3" />
             {badge}
           </div>
         )}
 
         <div className="absolute bottom-3 left-3 right-3">
           <div className="mb-1 flex items-center gap-2">
-            <Package className="h-5 w-5 text-white" />
-            <span className="text-sm font-medium text-white/90">{category}</span>
+            <Package className="h-4 w-4 text-amber-400" />
+            <span className="text-xs font-medium text-amber-400 uppercase tracking-wider">{category}</span>
           </div>
           <h3 className="text-balance text-2xl font-bold text-white">{productName}</h3>
         </div>
@@ -65,10 +88,10 @@ export function ProductCard({
         <p className="mb-4 text-sm leading-relaxed text-slate-600">{description}</p>
 
         {/* Gift highlight */}
-        <div className="mb-4 flex items-start gap-3 rounded-2xl bg-emerald-50 p-4">
-          <Gift className="mt-0.5 h-5 w-5 flex-shrink-0 text-emerald-600" />
+        <div className="mb-4 flex items-start gap-3 rounded-2xl bg-amber-50 p-4">
+          <Gift className="mt-0.5 h-5 w-5 flex-shrink-0 text-amber-600" />
           <div>
-            <div className="text-xs font-semibold uppercase tracking-wide text-emerald-700">Brinde em destaque</div>
+            <div className="text-xs font-semibold uppercase tracking-wide text-amber-700">Incluso no pedido</div>
             <div className="text-sm font-medium text-slate-900">{gift}</div>
           </div>
         </div>
@@ -78,7 +101,7 @@ export function ProductCard({
           <div className="mb-6 space-y-2">
             {features.map((feature, index) => (
               <div key={index} className="flex items-center gap-2 text-sm text-slate-600">
-                <Check className="h-4 w-4 flex-shrink-0 text-emerald-600" />
+                <Check className="h-4 w-4 flex-shrink-0 text-amber-500" />
                 <span>{feature}</span>
               </div>
             ))}

@@ -1,5 +1,6 @@
 import { ArrowUpRight, ArrowRight } from "lucide-react"
 import { AnimatedRevenueChart } from "./animated-revenue-chart"
+import { site } from "@/lib/site"
 
 export function CTASection() {
   return (
@@ -13,20 +14,21 @@ export function CTASection() {
       <div className="max-w-7xl mx-auto relative z-10">
         <div className="text-center mb-16">
           <h2 className="text-4xl md:text-5xl font-normal leading-tight max-w-4xl mx-auto mb-6 font-serif">
-            Pronto para personalizar seus brindes?
+            Solicite seu orçamento agora mesmo
           </h2>
           <p className="text-muted-foreground max-w-2xl mx-auto mb-10">
-            Junte-se a centenas de empresas que confiam na Brindar para fortalecer suas marcas com brindes de qualidade.
+            Fale diretamente com nossa equipe e descubra como podemos criar brindes personalizados que valorizam sua
+            marca e surpreendem seus clientes.
           </p>
 
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <a
-              href="https://wa.me/5511999999999?text=Ol%C3%A1!%20Gostaria%20de%20um%20or%C3%A7amento%20de%20brindes%20personalizados."
+              href={site.whatsappHref}
               target="_blank"
               rel="noopener noreferrer"
               className="relative flex items-center justify-center gap-0 bg-foreground text-background rounded-full pl-6 pr-1.5 py-1.5 transition-all duration-300 group overflow-hidden"
             >
-              <span className="text-sm pr-4">Pedir orçamento</span>
+              <span className="text-sm pr-4">Falar no WhatsApp</span>
               <span className="w-10 h-10 bg-background rounded-full flex items-center justify-center">
                 <ArrowUpRight className="w-4 h-4 text-foreground" />
               </span>
@@ -38,7 +40,7 @@ export function CTASection() {
             >
               <span className="absolute inset-0 bg-foreground rounded-full scale-x-0 origin-right group-hover:scale-x-100 transition-transform duration-300" />
               <span className="text-sm text-foreground group-hover:text-background pr-4 relative z-10 transition-colors duration-300">
-                Ver catálogo
+                Conhecer nossos produtos
               </span>
               <span className="w-10 h-10 rounded-full flex items-center justify-center relative z-10">
                 <ArrowRight className="w-4 h-4 text-foreground group-hover:opacity-0 absolute transition-opacity duration-300" />

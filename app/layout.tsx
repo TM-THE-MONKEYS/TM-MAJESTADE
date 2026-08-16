@@ -9,10 +9,41 @@ const _geistMono = Geist_Mono({ subsets: ["latin"] })
 const _playfair = Playfair_Display({ subsets: ["latin"] })
 
 export const metadata: Metadata = {
-  title: "Brindar - Brindes personalizados para a sua marca",
+  title: "Majestade Personalizados | Brindes Personalizados para Empresas e Eventos",
   description:
-    "Camisetas, copos, chaveiros e kits corporativos personalizados com a sua marca. Peça um orçamento pelo WhatsApp.",
-  generator: "v0.app",
+    "Brindes personalizados de alta qualidade para empresas, eventos e presentes especiais. Canecas, camisetas, kits corporativos, squeezes e muito mais. Solicite um orçamento com a Majestade Personalizados.",
+  keywords: [
+    "brindes personalizados",
+    "brindes corporativos",
+    "canecas personalizadas",
+    "camisetas personalizadas",
+    "kits corporativos",
+    "squeezes personalizados",
+    "brindes para eventos",
+    "brindes para empresas",
+    "presentes personalizados",
+    "endomarketing",
+    "brinde promocional",
+    "sacolas personalizadas",
+  ],
+  openGraph: {
+    title: "Majestade Personalizados | Brindes Personalizados para Empresas e Eventos",
+    description:
+      "Brindes personalizados de alta qualidade para empresas, eventos e presentes especiais. Solicite um orçamento com a Majestade Personalizados.",
+    locale: "pt_BR",
+    type: "website",
+    siteName: "Majestade Personalizados",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Majestade Personalizados | Brindes Personalizados",
+    description:
+      "Brindes personalizados de alta qualidade para empresas, eventos e presentes especiais. Solicite seu orçamento.",
+  },
+  icons: {
+    icon: [{ url: "/icon.svg", type: "image/svg+xml" }],
+    apple: [{ url: "/apple-icon.png" }],
+  },
 }
 
 export default function RootLayout({

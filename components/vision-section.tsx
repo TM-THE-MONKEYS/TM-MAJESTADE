@@ -1,0 +1,61 @@
+"use client"
+
+import { Compass, Eye, Gem } from "lucide-react"
+import { AnimatedIcon } from "./animated-icon"
+
+const pillars = [
+  {
+    icon: Compass,
+    title: "Missão",
+    description:
+      "Oferecer brindes personalizados com qualidade, criatividade e excelência, contribuindo para que empresas e pessoas fortaleçam suas marcas e celebrem momentos especiais.",
+  },
+  {
+    icon: Eye,
+    title: "Visão",
+    description:
+      "Ser referência regional em brindes personalizados, reconhecida pela qualidade dos produtos, atendimento diferenciado e inovação.",
+  },
+  {
+    icon: Gem,
+    title: "Valores",
+    description:
+      "Qualidade, compromisso, criatividade, respeito ao cliente, pontualidade e excelência nos detalhes.",
+  },
+]
+
+export function VisionSection() {
+  return (
+    <section id="visao" className="py-32 px-6 pb-24 relative overflow-hidden">
+      <div className="absolute top-0 left-0 right-0 flex justify-center pointer-events-none z-0">
+        <span className="font-bold text-center text-[18vw] sm:text-[16vw] md:text-[14vw] lg:text-[12vw] leading-none tracking-tighter text-zinc-100 whitespace-nowrap">
+          VISÃO
+        </span>
+      </div>
+
+      <div className="max-w-7xl mx-auto relative z-10">
+        <div className="text-center mb-20">
+          <h2 className="text-4xl md:text-5xl font-normal mb-6 text-balance font-serif">Missão, visão e valores</h2>
+          <p className="text-muted-foreground max-w-2xl mx-auto leading-relaxed">
+            Uma condução clara do que fazemos, para onde vamos e como nos relacionamos com cada cliente.
+          </p>
+        </div>
+
+        <div className="grid md:grid-cols-3 gap-8">
+          {pillars.map((item, index) => (
+            <div
+              key={index}
+              className="group p-8 rounded-3xl hover:bg-zinc-50 transition-colors duration-300 text-center"
+            >
+              <div className="mb-6 flex justify-center">
+                <AnimatedIcon Icon={item.icon} delay={index * 0.2} />
+              </div>
+              <h3 className="text-xl font-medium mb-3 text-foreground">{item.title}</h3>
+              <p className="text-muted-foreground leading-relaxed text-sm">{item.description}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
